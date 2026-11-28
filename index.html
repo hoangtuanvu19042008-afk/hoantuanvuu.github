@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thư viện số cá nhân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F8;--ink:#12233D;--mut:#5A6B85;--card:#fff;--line:#D3DDEA;--acc:#2F5BFF;--on:#fff;--soft:#DDE6FF;--sun:#FFC83D;--dot:#c6d3e4}
+:root[data-theme=dark]{--bg:#0D1626;--ink:#E8EEF9;--mut:#93A3BD;--card:#152238;--line:#25354F;--acc:#7C9BFF;--on:#0D1626;--soft:#1D2E4D;--dot:#1c2b44}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:22px 22px;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.tag{display:inline-block;background:var(--soft);border-radius:8px;padding:2px 12px;font-size:.9rem;color:var(--mut)}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;margin:16px 0;font-weight:800;letter-spacing:-.02em}
+.lead{max-width:52ch;color:var(--mut);font-size:1.08rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{border:2px solid var(--ink);background:var(--card);padding:10px 20px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.p{background:var(--acc);color:var(--on)}
+section.blk{padding:56px 0}
+.kick{color:var(--acc);font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:4px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 26px}
+.done .dot{background:var(--sun);color:#12233D}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bar button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px}
+.bar button:hover{border-color:var(--acc)}
+.bar output{margin-left:auto;align-self:center;color:var(--mut)}
+.vp{height:440px;overflow:hidden;background:var(--card);border:2px solid var(--ink);border-radius:20px;cursor:grab;touch-action:none;position:relative}
+.vp:active{cursor:grabbing}
+#tree{position:absolute;left:24px;top:50%;transform-origin:0 0;display:flex;align-items:center;gap:36px;width:max-content}
+.nd{display:flex;align-items:center;gap:36px}
+.kids{display:none;flex-direction:column;gap:10px;position:relative}
+.open>.kids{display:flex}
+.lab{border:2px solid var(--ink);border-radius:10px;padding:5px 14px;background:var(--card);font-size:.9rem;white-space:nowrap;user-select:none}
+.has>.lab{cursor:pointer;background:var(--soft)}
+.root>.lab{background:var(--acc);color:var(--on);font-weight:800}
+.leaf>.lab{border-style:dashed;border-color:var(--mut)}
+.done .pill{background:var(--sun);color:#12233D}
+.panel ul{padding-left:20px;color:var(--mut)}
+textarea,input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:100px;resize:vertical}
+label{display:block;font-weight:500;margin:0 0 14px}
+label input{margin-top:4px}
+.chk{display:flex;gap:8px;align-items:center;margin:10px 0}.chk input{width:auto}
+.fc{perspective:900px;max-width:520px;margin:0 auto 16px}
+.fc>button{width:100%;height:240px;border:0;background:none;padding:0;position:relative;transform-style:preserve-3d;transition:transform .5s}
+.fc.flip>button{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;display:grid;place-items:center;padding:24px;font-size:1.25rem;font-weight:700;box-shadow:5px 5px 0 var(--ink)}
+.f{background:var(--sun);color:#12233D}
+.b{background:var(--card);transform:rotateY(180deg);font-weight:500;font-size:1.05rem}
+.ctl{display:flex;justify-content:center;gap:10px;align-items:center}
+.nl{display:grid;gap:10px}
+.nl div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.nl b{display:block}.nl p{margin:0;color:var(--mut);white-space:pre-wrap}
+form.pf{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:24px;max-width:620px;box-shadow:5px 5px 0 var(--ink)}
+.msg{color:var(--acc);margin-left:8px}
+footer{padding:36px 0 48px;color:var(--mut);text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:28px 18px;display:flex;flex-direction:column;gap:22px;border-right:2px solid var(--ink)}
+.logo{align-self:flex-start;background:var(--sun);color:#12233D;font-weight:800;font-size:1.4rem;border:2px solid var(--ink);border-radius:12px;padding:4px 18px;box-shadow:3px 3px 0 var(--ink)}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side nav a{padding:8px 12px;border-radius:10px}
+.side nav a:hover{background:var(--soft)}
+.mini{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px}
+.ring{--p:0;width:60px;height:60px;flex:none;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--soft) 0);display:grid;place-items:center}
+.ring span{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.mini b{display:block;font-size:.9rem}.mini small{color:var(--mut)}
+.tbtn{margin-top:auto;border:2px solid var(--ink);background:var(--card);border-radius:10px;padding:8px 12px}
+main{padding:0 36px 24px;min-width:0}
+.hero{margin-top:36px;padding:36px;background:var(--card);border:2px solid var(--ink);border-left:14px solid var(--sun);border-radius:22px;box-shadow:6px 6px 0 var(--ink)}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);flex:none;display:grid;place-items:center;font-size:.8rem;background:var(--card);position:relative;z-index:1}
+.toc{display:flex;flex-direction:column;max-width:560px}
+.toc button{display:flex;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:9px 0;width:100%;position:relative}
+.toc button:not(:last-child)::after{content:"";position:absolute;left:13px;top:36px;bottom:-9px;width:2px;background:var(--line)}
+.toc button:hover span:last-child{color:var(--acc);text-decoration:underline}
+.split{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
+.grid{display:flex;flex-direction:column;gap:8px}
+.card{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 12px;text-align:left}
+.card b{flex:1;font-weight:500}
+.card:hover{border-color:var(--acc)}
+.card.sel{border-color:var(--ink);background:var(--soft);box-shadow:3px 3px 0 var(--ink)}
+.pill{font-size:.78rem;padding:1px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.card.sel .pill{background:var(--card)}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:24px;box-shadow:5px 5px 0 var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.two h3{margin:0 0 14px}
+.two .nl{max-height:330px;overflow:auto;padding-right:4px}
+.fc{margin:0 auto 16px}
+form.pf{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+.act{grid-column:1/-1}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:2px solid var(--ink);padding:12px 16px;gap:12px}.side nav{flex-direction:row;overflow-x:auto}.mini{display:none}.tbtn{margin:0}main{padding:0 16px 24px}.hero{padding:24px}.split,.two,form.pf{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <a class="logo" href="#top">IT4</a>
+  <div class="mini"><div class="ring" id="ring"><span id="pct">0</span></div><div><b>Tiến độ</b><small id="pg">0 / 8 chuyên đề</small></div></div>
+  <nav aria-label="Điều hướng chính">
+    <a href="#muc-luc">Mục lục</a><a href="#so-do">Sơ đồ tư duy</a><a href="#bai-giang">Kho bài giảng</a><a href="#ghi-nho">Ghi nhớ</a><a href="#ho-so">Hồ sơ</a>
+  </nav>
+  <button class="tbtn" id="theme" type="button" aria-label="Đổi giao diện sáng tối">Sáng / Tối</button>
+</aside>
+
+<main id="top">
+  <section class="hero">
+    <span class="tag">Assignment phần 1 · Lưu trữ học tập</span>
+    <h1>Thư viện số cá nhân</h1>
+    <p class="lead">Gom 8 chuyên đề học thuật về một nơi: bài giảng, sơ đồ tư duy, thẻ ghi nhớ và ghi chú của riêng bạn.</p>
+    <div class="row">
+      <a class="btn p" href="#bai-giang">Vào kho bài giảng</a>
+      <a class="btn" href="#so-do">Xem sơ đồ tư duy</a>
+    </div>
+  </section>
+
+  <section class="blk" id="muc-luc">
+    <span class="kick">Lộ trình học phần</span>
+    <h2>Mục lục chuyên đề</h2>
+    <p class="sub">Học theo thứ tự từ trên xuống. Bấm một bài để mở nội dung.</p>
+    <div class="toc" id="toc"></div>
+  </section>
+
+  <section class="blk" id="so-do">
+    <span class="kick">Bản đồ tri thức</span>
+    <h2>Sơ đồ tư duy tương tác</h2>
+    <p class="sub">Kéo để di chuyển. Bấm vào nhánh để mở hoặc đóng khái niệm con.</p>
+    <div class="bar">
+      <button type="button" id="zi">Phóng to</button><button type="button" id="zo">Thu nhỏ</button>
+      <button type="button" id="ea">Mở rộng tất cả</button><button type="button" id="ca">Thu gọn nhánh</button>
+      <output id="zv">100%</output>
+    </div>
+    <div class="vp" id="vp"><div id="tree"></div></div>
+  </section>
+
+  <section class="blk" id="bai-giang">
+    <span class="kick">Kho học liệu</span>
+    <h2>8 chuyên đề bài giảng</h2>
+    <p class="sub">Chọn bài ở danh sách bên trái để xem tóm tắt, đánh dấu hoàn thành và ghi chú.</p>
+    <div class="split">
+      <div class="grid" id="grid"></div>
+      <article class="panel" id="panel" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section class="blk" id="ghi-nho">
+    <span class="kick">Củng cố và sổ tay</span>
+    <h2>Thẻ ghi nhớ và ghi chú cá nhân</h2>
+    <p class="sub">Lật thẻ thuật ngữ cốt lõi, đối chiếu với ghi chú của cả 8 bài.</p>
+    <div class="two">
+      <div>
+        <h3>Thẻ ghi nhớ</h3>
+        <div class="fc" id="fc"><button type="button" aria-label="Lật thẻ"><div class="face f" id="ff"></div><div class="face b" id="fb"></div></button></div>
+        <div class="ctl"><button class="btn" type="button" id="pv">Thẻ trước</button><button class="btn" type="button" id="sh">Xáo trộn</button><button class="btn" type="button" id="nx">Thẻ tiếp</button></div>
+      </div>
+      <div>
+        <h3>Ghi chú các bài</h3>
+        <div id="tnt" class="nl"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="ho-so">
+    <span class="kick">Hồ sơ</span>
+    <h2>Hồ sơ học tập sinh viên</h2>
+    <form class="pf" id="pf">
+      <label>Họ và tên sinh viên<input name="name" autocomplete="name" value="Hoàng Tuấn Vũ"></label>
+      <label>Mã số sinh viên<input name="id" value="PK05113"></label>
+      <label>Môn học<input name="course" value="AI_tin học 4.0"></label>
+      <label>Ngày lập hồ sơ<input name="date" type="date" value="2026-11-28"></label>
+      <div class="act">
+        <button class="btn p" type="submit">Lưu hồ sơ</button>
+        <button class="btn" type="button" id="reset">Đặt lại dữ liệu</button>
+        <span class="msg" id="msg" role="status"></span>
+      </div>
+    </form>
+  </section>
+  <footer>Thư viện số cá nhân · dữ liệu được lưu ngay trên trình duyệt của bạn</footer>
+</main>
+</div>
+
+<script>
+/* Sửa nội dung 8 chuyên đề tại đây: t = tên, s = tóm tắt, k = ý chính, w = thuật ngữ, d = định nghĩa */
+const T=[
+{"t":"CMCN 4.0, CNTT 4.0 và CĐS","s":"Bức tranh tổng thể: bốn cuộc cách mạng công nghiệp, các công nghệ cốt lõi và chuyển đổi số.","k":["4 cuộc cách mạng công nghiệp","Công nghệ cốt lõi: AI, IoT, Big Data, Cloud","Chuyển đổi số","Cơ hội nghề nghiệp CNTT"],"w":"Big Data (3V)","d":"Khối lượng dữ liệu cực lớn, đặc trưng bởi Volume (lượng), Velocity (tốc độ) và Variety (đa dạng)."},
+{"t":"Kiến trúc và phần cứng máy tính","s":"Lịch sử, phân loại và các thành phần phần cứng: CPU, bộ nhớ, lưu trữ, thiết bị ngoại vi.","k":["Lịch sử 5 thế hệ máy tính","Input → Process → Output → Storage","CPU: xung nhịp, số nhân, cache","RAM, ROM, lưu trữ, ngoại vi"],"w":"RAM","d":"Bộ nhớ tạm thời, truy cập rất nhanh, dữ liệu mất khi tắt nguồn. Giống bàn làm việc của máy tính."},
+{"t":"Hệ điều hành và môi trường số","s":"Hệ điều hành điều phối phần cứng và phần mềm; cách dùng hiệu quả trong môi trường số đa nền tảng.","k":["Hệ điều hành phổ biến","Hệ sinh thái hợp nhất","Ảo hóa và Docker","Hệ điều hành tích hợp AI"],"w":"VM và Container","d":"Chọn VM khi cần bảo mật tối đa, chọn container khi cần hiệu suất và tốc độ linh hoạt."},
+{"t":"Phần mềm, đám mây, nền tảng","s":"Phần mềm theo chuẩn IEEE, cách cài đặt và gỡ cài đặt, dịch vụ cloud và nền tảng.","k":["Phần mềm theo chuẩn IEEE","Phần mềm hệ thống và ứng dụng","Cài đặt, gỡ cài đặt","Cloud và nền tảng (platform)"],"w":"Phần mềm hệ thống","d":"Nhóm phần mềm làm nền móng, như hệ điều hành, quản lý tài nguyên phần cứng."},
+{"t":"Mạng, Internet và IoT","s":"Mạng máy tính, Internet, mạng không dây, mạng di động, 6G và Internet vạn vật.","k":["Mạng máy tính, Internet, WWW","Mạng không dây, mạng di động","6G và tầm nhìn tương lai","Internet vạn vật (IoT)"],"w":"IoT","d":"Mạng lưới các thiết bị vật lý kết nối Internet, có thể gửi và nhận dữ liệu với nhau."},
+{"t":"Tư duy lập trình và tự động hóa","s":"Cách nghĩ như người lập trình, các cấp độ tự động hóa trong IT và xu hướng low-code.","k":["Tư duy lập trình","Tự động hóa: BPA, RPA, IaC","Ví dụ onboarding nhân viên","Low-code, No-code, Vibe-code"],"w":"Tự động hóa 3 cấp","d":"BPA ở cấp doanh nghiệp, RPA ở cấp ứng dụng, IaC ở cấp hạ tầng."},
+{"t":"AI, dữ liệu và ứng dụng","s":"AI và những tác động, prompt engineering, vai trò của dữ liệu trong học tập và công việc.","k":["Tổng quan về AI","Prompt Engineering","Vai trò của dữ liệu","Ứng dụng AI trong học tập"],"w":"Dữ liệu và AI","d":"Dữ liệu là nhiên liệu, AI là động cơ, còn chính sách lấy con người làm trung tâm là vô-lăng định hướng."},
+{"t":"An toàn thông tin và đạo đức số","s":"Bảo vệ thông tin, ISMS theo ISO 27000, đạo đức số, deepfake và các luật liên quan ở Việt Nam.","k":["Mô hình C-I-A và ISMS","Đạo đức số, deepfake","Luật An ninh mạng","Luật AI, Luật Bảo vệ dữ liệu cá nhân"],"w":"ISMS","d":"Hệ thống quản lý an toàn thông tin: chính sách, quy trình, nguồn lực và hoạt động bảo vệ tài sản thông tin của tổ chức (ISO 27000)."}
+];
+const $=s=>document.querySelector(s),KEY="thu-vien-so-v1";
+let S={done:{},notes:{},profile:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* Giao diện sáng tối */
+const root=document.documentElement;
+try{const m=localStorage.getItem(KEY+"-theme");if(m)root.dataset.theme=m;else if(matchMedia("(prefers-color-scheme:dark)").matches)root.dataset.theme="dark"}catch(e){}
+$("#theme").onclick=()=>{const n=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=n;try{localStorage.setItem(KEY+"-theme",n)}catch(e){}};
+
+/* Tiến độ */
+function progress(){
+  const n=Object.values(S.done).filter(Boolean).length,p=Math.round(n/8*100);
+  $("#ring").style.setProperty("--p",p);$("#pct").textContent=p+"%";$("#pg").textContent=n+" / 8 chuyên đề";
+  document.querySelectorAll("[data-i]").forEach(el=>{const d=!!S.done[el.dataset.i];el.classList.toggle("done",d);const dt=el.querySelector(".dot");if(dt)dt.textContent=d?"✓":(+el.dataset.i+1);const pl=el.querySelector(".pill");if(pl)pl.textContent=d?"Đã xong":"Chưa học"});
+}
+
+/* Mục lục + thẻ bài giảng */
+T.forEach((x,i)=>{
+  $("#toc").insertAdjacentHTML("beforeend",`<button type="button" data-i="${i}" data-open="${i}"><span class="dot"></span><span>${esc(x.t)}</span></button>`);
+  $("#grid").insertAdjacentHTML("beforeend",`<button type="button" class="card" data-i="${i}" data-open="${i}"><b>${esc(x.t)}</b><span class="pill">Chưa học</span></button>`);
+});
+function openTopic(i){
+  const x=T[i],p=$("#panel");
+  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",c.dataset.i==i));
+  p.innerHTML=`<h3 style="margin-top:0">${esc(x.t)}</h3><p>${esc(x.s)}</p><b>Ý chính</b><ul>${x.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul>
+  <label class="chk"><input type="checkbox" id="dn" ${S.done[i]?"checked":""}> Đánh dấu đã học xong</label>
+  <label>Ghi chú của bạn<textarea id="nt" placeholder="Viết điều bạn muốn nhớ về bài này…">${esc(S.notes[i]||"")}</textarea></label>`;
+  p.classList.add("on");
+  $("#dn").onchange=e=>{S.done[i]=e.target.checked;save();progress()};
+  $("#nt").oninput=e=>{S.notes[i]=e.target.value;save();notes()};
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-open]");if(!b)return;
+  openTopic(+b.dataset.open);
+  if(b.closest("#toc"))$("#bai-giang").scrollIntoView({behavior:"smooth"});
+});
+
+/* Sơ đồ tư duy */
+function node(label,kids,cls){
+  const d=document.createElement("div");d.className="nd "+cls+(kids?" has":" leaf");
+  d.innerHTML=`<div class="lab" ${kids?'role="button" tabindex="0"':""}>${esc(label)}</div>`;
+  if(kids){const k=document.createElement("div");k.className="kids";kids.forEach(c=>k.append(c));d.append(k);
+    const l=d.firstChild,tg=()=>d.classList.toggle("open");l.onclick=tg;l.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}}}
+  return d;
+}
+const tree=node("Thư viện số",T.map(x=>node(x.t,x.k.map(k=>node(k,null,"")),"")),"root open");
+$("#tree").append(tree);
+let z=1,tx=0,ty=0;
+const apply=()=>{$("#tree").style.transform=`translate(${tx}px,${ty}px) translateY(-50%) scale(${z})`;$("#zv").textContent=Math.round(z*100)+"%"};
+const zoom=d=>{z=Math.min(2,Math.max(.4,z+d));apply()};
+$("#zi").onclick=()=>zoom(.15);$("#zo").onclick=()=>zoom(-.15);
+$("#ea").onclick=()=>document.querySelectorAll(".nd.has").forEach(n=>n.classList.add("open"));
+$("#ca").onclick=()=>document.querySelectorAll(".nd.has:not(.root)").forEach(n=>n.classList.remove("open"));
+let drag=null;const vp=$("#vp");
+vp.onpointerdown=e=>{if(e.target.closest(".lab"))return;drag={x:e.clientX-tx,y:e.clientY-ty};vp.setPointerCapture(e.pointerId)};
+vp.onpointermove=e=>{if(!drag)return;tx=e.clientX-drag.x;ty=e.clientY-drag.y;apply()};
+vp.onpointerup=()=>drag=null;
+vp.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?.1:-.1)},{passive:false});
+apply();
+
+/* Thẻ ghi nhớ */
+let order=T.map((_,i)=>i),ci=0;
+function card(){const x=T[order[ci]];$("#ff").textContent=x.w;$("#fb").textContent=x.d;$("#fc").classList.remove("flip")}
+$("#fc").onclick=()=>$("#fc").classList.toggle("flip");
+$("#nx").onclick=()=>{ci=(ci+1)%8;card()};$("#pv").onclick=()=>{ci=(ci+7)%8;card()};
+$("#sh").onclick=()=>{for(let i=7;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}ci=0;card()};
+function notes(){
+  $("#tnt").innerHTML=T.map((x,i)=>`<div><b>${esc(x.t)}</b><p>${S.notes[i]?esc(S.notes[i]):"Chưa có ghi chú. Mở bài giảng để thêm."}</p></div>`).join("");
+}
+
+/* Hồ sơ */
+const pf=$("#pf");
+Object.entries(S.profile).forEach(([k,v])=>{if(pf.elements[k])pf.elements[k].value=v});
+pf.onsubmit=e=>{e.preventDefault();S.profile=Object.fromEntries(new FormData(pf));save();$("#msg").textContent="Đã lưu hồ sơ."};
+$("#reset").onclick=()=>{if(!confirm("Xóa toàn bộ tiến độ, ghi chú và hồ sơ?"))return;S={done:{},notes:{},profile:{}};save();pf.reset();openTopic(0);progress();notes();$("#msg").textContent="Đã đặt lại dữ liệu."};
+
+progress();notes();card();openTopic(0);
+</script>
+</body>
+</html>
